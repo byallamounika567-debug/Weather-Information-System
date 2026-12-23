@@ -1,2 +1,43 @@
 # Weather-Information-System
-The Weather Information System is a Python-based application that provides weather information for a particular city. Users can enter a city name and get details such as temperature, humidity, weather conditions, and wind speed.
+import requests
+
+print("===== WEATHER INFORMATION SYSTEM =====")
+
+API_KEY = "YOUR_API_KEY"
+
+city = input("Enter City Name: ")
+
+url = "https://api.openweathermap.org/data/2.5/weather"
+
+params = {
+    "q": city,
+    "appid": API_KEY,
+    "units": "metric"
+}
+
+response = requests.get(url, params=params)
+
+if response.status_code == 200:
+
+    data = response.json()
+
+    print("\n===== WEATHER DETAILS =====")
+
+    print("City:", data["name"])
+
+    print("Temperature:",
+          data["main"]["temp"], "°C")
+
+    print("Humidity:",
+          data["main"]["humidity"], "%")
+
+    print("Weather:",
+          data["weather"][0]["description"])
+
+    print("Wind Speed:",
+          data["wind"]["speed"], "m/s")
+
+    print("\nWeather information retrieved successfully!")
+
+else:
+    print("City not found or API request failed.")
